@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicine Information System</title>
+    <!-- This loads our CSS file from the static folder -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Top header with the title and search bar -->
+    <header>
+        <div class="title-row">
+            <div class="logo">+</div>
+            <div>
+                <h1>Medicine Information System</h1>
+                <p>Search medicines, brands and formulas</p>
+            </div>
+        </div>
+
+        <!-- Search form: sends the text to Flask as /?q=your-search -->
+        <form method="get" action="/" class="search-bar">
+            <input type="text" name="q" value="{{ search_text }}"
+                   placeholder="Search by brand, medicine name or formula...">
+            <button type="submit">Search</button>
+        </form>
+
+        <!-- Category names (just for display) -->
+        <div class="chips">
+            <a href="/" class="{% if not selected_category %}active{% endif %}">All</a>
+            {% for category in categories %}
+            <a href="/?category={{ category.id }}"
+               class="{% if selected_category == category.id %}active{% endif %}">{{ category.name }}</a>
+            {% endfor %}
+        </div>
+    </header>
+
+    <main>
+        <div class="list-heading">
+            <h2>Medicines</h2>
+            <span>{{ medicines|length }} shown</span>
+        </div>
+
+        <!-- Show a friendly message if the database connection failed -->
+        {% if error %}
+            <div class="message error">{{ error }}</div>
+        {% endif %}
+
+        <!-- One card for each medicine from the database -->
+        {% for medicine in medicines %}
+        <article class="card">
+            <div class="card-top">
+                <div>
+                    <h3><a href="/medicine/{{ medicine.id }}">Brand: {{ medicine.brand_name }}</a></h3>
+                    <p class="subtitle"><strong>Medicine:</strong> {{ medicine.medicine_name }}</p>
+                    <p class="subtitle"><strong>Formula:</strong> {{ medicine.formula }}</p>
+                </div>
+                <strong class="price">Rs {{ medicine.price }}</strong>
+            </div>
+
+            <div class="tags">
+                <span>{{ medicine.category }}</span>
+                <span>{{ medicine.manufacturer }}</span>
+            </div>
+
+            <p><a href="/medicine/{{ medicine.id }}" class="details-button">View {{ medicine.brand_name }} details</a></p>
+        </article>
+        {% endfor %}
+
+        <!-- If the search found nothing, show this message -->
+        {% if not medicines and not error %}
+            <div class="message">No medicine found. Try another brand, medicine name or formula.</div>
+        {% endif %}
+    </main>
+
+</body>
+</html>

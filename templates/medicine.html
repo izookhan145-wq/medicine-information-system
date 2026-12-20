@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ medicine.brand_name }} - Medicine Information System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="title-row">
+            <div class="logo">+</div>
+            <div>
+                <h1>Medicine Information System</h1>
+                <p>Search medicines, brands and formulas</p>
+            </div>
+        </div>
+    </header>
+    <main>
+        <p><a href="/" class="back-link">&larr; Back to all medicines</a></p>
+        <article class="card detail-card">
+            <div class="card-top">
+                <div>
+                    <h2>Brand: {{ medicine.brand_name }}</h2>
+                    <p class="subtitle"><strong>Medicine:</strong> {{ medicine.medicine_name }}</p>
+                    <p class="subtitle"><strong>Formula:</strong> {{ medicine.formula }}</p>
+                </div>
+                <strong class="price">Rs {{ medicine.price }}</strong>
+            </div>
+            <div class="tags">
+                <span>{{ medicine.category }}</span>
+                <span>{{ medicine.manufacturer }}</span>
+            </div>
+            <div class="detail-columns">
+                <div class="detail-column">
+                    <h3>Uses</h3>
+                    <p>{{ medicine.uses }}</p>
+                </div>
+                <div class="detail-column">
+                    <h3>Side Effects</h3>
+                    <p>{{ medicine.side_effect }}</p>
+                </div>
+            </div>
+        </article>
+    </main>
+</body>
+</html>

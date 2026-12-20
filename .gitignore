@@ -1,0 +1,10 @@
+# Python virtual environment
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Private settings (never upload passwords to GitHub)
+.env
